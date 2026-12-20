@@ -1,0 +1,203 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb,fontspec,xcolor,geometry}
+\geometry{left=24mm,right=24mm,top=22mm,bottom=21mm}
+\setmainfont{Noto Serif CJK SC}
+\newfontfamily\hd{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.34}
+\definecolor{teal}{HTML}{006963}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{mist}{HTML}{EDF6F4}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\hd\bfseries\color{teal}\large #1}\par}
+\newcommand{\titlepagex}[2]{\noindent{\hd\small\color{teal}相对论恒星\quad /\quad 固定粒子数的平衡分支\hfill #1\quad /\quad 06}\par\vspace{6pt}{\color{teal}\hrule height .65pt}\par\vspace{9pt}{\hd\bfseries\color{ink}\fontsize{18}{23}\selectfont #2}\par\vspace{2pt}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\endgroup\par}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\bx}{\widehat b}
+\pagestyle{empty}
+\begin{document}
+\titlepagex{01}{任意粒子数下金氏模型的第一束缚能峰}
+{\hd\color{teal}Lin 与 Wang 的猜想 8.3 的计算机辅助证明草稿\hfill 2026 年 12 月 20 日}
+
+\panel{\textbf{主张。}对于任意 $A_0,N_*>0$，从弱场端出发的固定粒子数金氏平衡分支，在 $N_a<0$ 的条件下可延拓至第一严格束缚能极大值及其右侧一段非空区间。本文得到的统一上界为
+\[
+ 0<\kappa_b<\log(64/39),\qquad
+ u_b+4d_b<63/8,\quad d=1-e^{-\kappa},\quad u=ad .
+\]
+证明的计算部分为第 3 页的引理。两个网格上的本地验证均通过，尚待独立复核。}
+
+\sect{固定什么，改变什么}
+取 $G=c=1$，单粒子静质量为 $1$。静态球对称度规满足
+\[
+ \dd s^2=-e^{2\mu}\dd t_{\rm phys}^2+(1-2m/r)^{-1}\dd r^2+r^2\dd\Omega^2,\qquad \mu(\infty)=0 .
+\]
+对正交标架中的动量 $\boldsymbol{\xi}$，记 $\epsilon=\sqrt{1+|\boldsymbol{\xi}|^2}$，$E=e^\mu\epsilon$。在 $E<E_0$ 时有
+\[
+ f=A_0\big[\exp\{a(1-E/E_0)\}-1\big],
+ \qquad y=\log E_0-\mu,\qquad \kappa=y(0).
+\]
+其余区域取 $f=0$。$\rho=\int\epsilon f\,\dd^3\xi$，$p=\int |\boldsymbol{\xi}|^2 f/(3\epsilon)\,\dd^3\xi$，$n=\int f\,\dd^3\xi$。星面 $R$ 为 $y$ 的首个零点。记 $N(r)$ 为半径 $r$ 内的粒子数，$N=N(R)$，$M=m(R)$。平衡方程为
+\[
+ m'=4\pi r^2\rho,\qquad
+ y'=-\frac{m+4\pi r^3p}{r^2(1-2m/r)},\qquad
+ N'=\frac{4\pi r^2 n}{\sqrt{1-2m/r}} .
+\]
+固定 $A_0$，随 $\kappa$ 调整 $a$，保持 $N=N_*$。束缚能比例 $\bx=1-M/N_*$ 的局部极大值等价于总质量的局部极小值。各颗恒星的微观分布可不同，沿分支的切向变化未必是动力学允许的扰动。
+
+\sect{尺度约化}
+固定 $(\kappa,a)$ 后，三种局部密度都正比于 $A_0$。把 $(r,m,N(r))$ 同乘 $\sqrt{A_0}$，得到振幅为 $1$ 的方程，$2m/r$ 和 $b$ 不变。于是固定粒子数仅通过 $\sqrt{A_0}N_*$ 进入。原文定理 8.2 的大参数条件使整段分布接近截断处的线性律。下文直接使用完整指数律。
+
+\newpage
+\titlepagex{02}{从平衡方程得到正则的双参数问题}
+\sect{动量积分和星面坐标}
+用 $t\in[0,1]$ 从星心走到星面，令 $w=1-t$，$z=1-e^{-y}=dw^2$，$h=1-z$，$U=uw^2$。置 $\epsilon=1+zs/h$，其中 $0\le s\le1$。于是 $a(1-E/E_0)=U(1-s)$。取
+\[
+ B=h+zs,\quad
+ \omega(s)=\frac{\sqrt{s}(1-s)\sqrt{h+zs/2}}{h^4}
+ \frac{\exp[U(1-s)]-1}{U(1-s)} ,
+\]
+末项在零点取连续值 $1$。由 $\dd^3\xi=4\pi\epsilon\sqrt{\epsilon^2-1}\,\dd\epsilon$，得到
+\[
+ \begin{aligned}
+ \mathcal R&=w^5\int_0^1\omega B^2\,\dd s,&
+ \mathcal P&=\frac{w^7}3\int_0^1\omega s(2h+zs)\,\dd s,\\
+ \mathcal G&=w^7\int_0^1\omega sB\,\dd s,&
+ (\rho,p,n)&=4\pi\sqrt2 A_0 a d^{5/2}
+ (\mathcal R,d\mathcal P,\mathcal R-d\mathcal G).
+ \end{aligned}
+\]
+在 $d=0$ 或 $u=0$ 上只使用归一化后的极限。星面半整数次幂通过 $w$ 的整数次幂表示。
+
+\sect{正则变量与中心条件}
+令 $c_0=(16\pi^2\sqrt2 A_0)^{-1/2}$，定义 $X,Y,Z$ 和辅助量
+\[
+ r=c_0d^{-3/4}a^{-1/2}\sqrt{tX},\quad
+ v=\frac{m}{rd}=tXY,\qquad N(r)-m=rd^2tXZ,\qquad C=Z/Y .
+\]
+写 $H=\sqrt{1-2dv}$，$I=2v/[H(1+H)]$，$g=2wH^2$，$D_0=h(Y+d\mathcal P)$，$F=g/(XD_0)$。由 $t\,\partial_t\log r=F$ 和第 1 页三式，得
+\[
+ \boxed{\begin{aligned}
+ tX'&=2g/D_0-X,\\
+ tY'&=F(\mathcal R-3Y),\\
+ tZ'&=F[(\mathcal R-d\mathcal G)I-\mathcal G-3Z].
+ \end{aligned}}
+\]
+本页撇号表示对 $t$ 求导。星心 $Y_0=\mathcal R_0/3$，$Z_0=-\mathcal G_0/3$，$X_0=4/D_0(0)$。星面匹配外部真空，$E_0=H(1)$。下文无自变量的 $X,Y,Z,C,v$ 均取星面值。
+
+\panel{令 $\ell=\log(\sqrt X\,v)$，$Q=1+dC$。则
+\[
+ M=c_0d^{3/4}u^{-1/2}e^\ell,\qquad N=MQ,\qquad b=\frac{dC}{Q}.
+\]
+粒子数使用固有体积。省掉 $H^{-1}$ 将改变 $Z$ 方程及极值条件。}
+
+\newpage
+\titlepagex{03}{把所有粒子数的延拓化为两个符号}
+\sect{固定粒子数的切向导数}
+这里偏导数取 $(d,u)$ 为独立坐标。设
+\[
+ \begin{aligned}
+ D&=-u\,\partial_u\log N=\tfrac12-u\left(\ell_u+d C_u/Q\right),\\
+ T&=d\,\partial_d\log N=\tfrac34+d\left(\ell_d+(C+d C_d)/Q\right),\\
+ J&=(C+d C_d)(\tfrac12-u\ell_u)+uC_u(\tfrac34+d\ell_d).
+ \end{aligned}
+\]
+由于 $\kappa$ 固定时 $u=ad$，有 $N_a=-ND/a$。沿着 $N=N_*$ 有 $d\,u'/u=T/D$，此处 $u'=\dd u/\dd d$。求导后两项含 $1/Q$ 的贡献完全抵消，得到
+\[
+ \boxed{\ \frac{\dd\bx}{\dd\kappa}=\frac{(1-d)J}{DQ^2}\ } .
+\]
+本文的 $J$ 为无量纲分子。与原文的行列式 $\mathcal J=M_\kappa N_a-M_aN_\kappa$ 的关系为 $a\mathcal J/N^2=(1-d)J/Q^2$。
+
+\panel{\textbf{计算引理。}在闭梯形 $\mathcal T=\{0\le d\le25/64,\ 0\le u\le63/8-4d\}$ 上，$D>1/4$。在右边和斜边的并集上，$J<-3/500$。边界上的量取正则极限。第 4 至 6 页给出验证办法。}
+
+\sect{解析证明}
+记 $U_e(d)=63/8-4d$，$n_e(d)=N(d,U_e(d))$。归一化解在闭区域连续且星面 $X,Y,Q$ 为正，故 $n_e(0)=0$。任取 $N_*>0$。若 $n_e=N_*$ 有解，以其最小正解为 $d_e$，否则取 $d_e=25/64$。在 $0<d<d_e$ 上，$n_e(d)<N_*$。对固定的 $d>0$，当 $u\downarrow0$，$N$ 按 $u^{-1/2}$ 发散。由 $D>0$，每个 $0<d\le d_e$ 恰有一个根 $0<u(d)\le U_e(d)$。末点位于上述两条外边之一。这里无需假设 $n_e$ 单调。
+
+由 $u=c_0^2d^{3/2}e^{2\ell}Q^2/N_*^2$ 可知 $a=u/d\to0$，故所得根接上原文命题 10.2 的弱场分支。命题 10.3 及 $N_a<0$ 给出实解析图像，且末点可向右延拓。由命题 10.2，初始斜率为正，末点斜率严格为负。取斜率首次变负的参数集合的下确界。它严格位于两端之间。由实解析性，斜率零点在内部孤立，因此此处左增右减，给出第一严格极大值。其右侧仍有 $N_a<0$ 的非空区间。证毕。
+\newpage
+\titlepagex{04}{物质积分的误差界与方程残差}
+\sect{复参数圆盘和物质积分}
+每个大格以中点 $(d_c,u_c)$ 为中心，边长为 $\Delta d,\Delta u$。取复参数 $d=d_c+r_d p_1,\ u=u_c+r_u p_2$，其中 $r_d=19\Delta d/32$，$r_u=19\Delta u/32$，$|p_i|\le1$。两次运行均满足 $|d|\le0.421,\ |u|\le8.25$。径向步内写 $t=t_0+\delta s_0$，$s_0\in[0,1]$。
+
+展开第 2 页的三个积分，提取 $w^5$ 或 $w^7$ 后保留 $z^i U^j$，$0\le i\le64$，$0\le j\le58$。为计算平方根和指数项，使用有理矩
+\[
+ M_{kij}=\int_0^1 s^{1/2+k}(1-s)^{j+1}(1-s/2)^i\,\dd s,
+ \quad M_{k,i+1,j}=\tfrac12(M_{kij}+M_{k,i,j+1}) .
+\]
+$i=0$ 时由分部积分递推。平方根的系数为 $(-1)^i\binom{1/2}{i}$，指数商系数为 $1/(j+1)!$。乘上各自的多项式，再用四次累加实现 $(1-z)^{-4}$。脚本逐项用有理数检查系数为正及转换误差不超过 $2^{-52}$ 倍。
+
+平方根级数的绝对系数和至多为 $2$，另一个多项式的绝对系数和至多为 $4$，故系数绝对值不超过 $8\binom{i+3}{3}/(j+1)!$。脚本用相邻项比值控制两个尾和，合计小于 $3\times10^{-14}$。平移至 $(p_1,p_2)$ 后，超出总阶的项按绝对值求和。在每一步内，对 $(1-t)^l$ 的径向截断使用首个遗漏阶的导数在左端点的上界。
+
+\sect{多项式残差}
+对三个局部变量 $(s_0,p_1,p_2)$ 取总阶 $n$。先构造试探多项式 $X,Y,Z,I$，再把它们直接代回下式。此处变量均表示试探值，$\dot X=t\partial_t X$，$E_1=XD_0$，$R_1=\mathcal R-d\mathcal G$。
+\[
+ \begin{aligned}
+ e_1&=D_0(\dot X+X)-2g,&e_2&=E_1\dot Y-g(\mathcal R-3Y),\\
+ e_3&=E_1\dot Z-g(R_1 I-\mathcal G-3Z),&
+ e_I&=I(2+dI)-2v(1+dI)^2 .
+ \end{aligned}
+\]
+每个残差以系数绝对值和加截断、舍入误差控制。以 $I_*=2v/[H(1+H)]$ 表示由试探 $v$ 精确求出的值，则 $e_I=(I-I_*)[H^2(1+dI)+H]$。程序检查方括号远离零，并据此给 $|e_3|$ 加上 $|gR_1|\,|I-I_*|$ 的上界，记修正后界为 $e_3^+$。
+
+\newpage
+\titlepagex{05}{从方程残差到星面导数}
+\sect{中心正则性与误差比较}
+令 $\tau=\log t$，初始坐标为 $(A,L,C)=(\log X,\log Y,Z/Y)$。对数均沿局部分支连续取值。中心线性化矩阵为上三角矩阵，对角为 $-1,-3/2,-3/2$。在每个复参数大格上，程序检查中心公式的分母非零及试探解的中心误差小于 $10^{-6}$。若 $P$ 为中心线性化矩阵，偏差满足
+\[
+ h_1(\tau)=\int_{-\infty}^{\tau}e^{P(\tau-s)}
+ O(e^s+|h_1(s)|^2)\,\dd s .
+\]
+余项由解析向量场减去线性项给出，局部利普希茨常数为 $O(e^s+|h_1|)$。矩阵指数对正时间可积，故在足够靠左的半轴上，小球内的压缩映射给出趋于中心值且对参数全纯的唯一局部解。
+
+置 $K=\mathcal R/Y$，$\eta=H^{-2}$，$q=Y/(Y+d\mathcal P)$，$U_1=(R_1I_*-\mathcal G)/Y-KC$，$V=R_1 v/(YH^3)$。向量场为 $(2F-1,(K-3)F,FU_1)$，其雅可比矩阵为
+\[
+ F\begin{pmatrix}
+ -2\eta&-2(\eta-1+q)&0\\
+ (3-K)\eta&(3-K)(\eta-1+q)-K&0\\
+ V-\eta U_1&V-(\eta+q)U_1&-K
+ \end{pmatrix}.
+\]
+$t\ge1/16$ 起改用 $(A,A+L,C)$ 并作相应线性变换。原坐标的三个缺陷界依次为
+\[
+ |e_1/E_1|,\qquad |e_2/(E_1Y)|,\qquad (e_3^++|C e_2|)/|E_1Y| .
+\]
+换坐标后第二个界加上第一个界。
+
+\sect{逐段上解与柯西估计}
+每步分成八段。用复圆盘包住误差小于 $10^{-4}$ 时的整条连接线段。对角元取实部上界，非对角元取模上界，得到比较矩阵 $B_1$。误差分量的模满足上右导数不等式 $D^+e\le B_1 e+r_1$，$r_1$ 为缺陷界。首段检查常向量 $s>0$ 满足 $B_1s+r_1<0$。这也控制中心极限，因为极限偏差的导数趋零，且 $-B_1$ 的逆逐项非负，可由按 $s$ 缩放后的严格对角占优得到。
+
+其余段给定入口界 $x$，检查 $s\ge\Delta\tau[(B_1x+r_1)_++(B_1)_+s]$，正部逐项取。故从 $x$ 到 $x+s$ 的线性上解控制全段。代码使用 $\Delta t/t_{\rm left}$ 上界。每段检查误差严格小于预设半径，接缝另计舍入。由连续延拓，解在整个圆盘内存在。真实参数小格满足 $|p_i|<0.9$，故柯西估计给出偏导误差至多 $10$ 倍函数误差除以对应半径。程序使用 $11$ 倍，并利用 $\ell=A/2+(A+L)$ 在星面成立。
+
+\newpage
+\titlepagex{06}{浮点算术、区域覆盖与复算}
+\sect{浮点误差预算}
+按二进制双精度、最邻近舍入及正确舍入的平方根计算，禁用快速数学与乘加收缩。记 $\varepsilon=2^{-53}$。连续 $k$ 次舍入沿一条运算路径的相对因子误差不超过 $k\varepsilon/(1-k\varepsilon)$，有抵消时改乘各项绝对值之和。验证程序使用以下向外放大的界。
+
+{\small
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item 三变量乘积每个输出系数至多 $448$ 个乘积项，使用 $1.2\times10^{-13}$ 乘两系数范数之积。截断尾用各总次数的绝对系数和卷积。范数至多累加 $1771$ 项，另放大 $1+10^{-12}$，乘积误差合并后再放大 $1+10^{-11}$。
+\item 积分系数平移，两个参数的幂递推各至多 $128$ 次舍入，合并同次幂至多 $59$ 项。径向幂与求和各至多 $252$ 次舍入。含系数转换及中间乘法，总路径少于 $1000$ 次。采用 $4\times10^{-13}$ 乘绝对项和，尾和合并放大 $1+10^{-9}$。
+\item 圆盘的加、乘、倒数、平方根加计中心舍入，半径放大 $1+10^{-12}$。例如开方半径用 $r/(\sqrt{x}+\sqrt{x-r})$ 加中心误差，要求 $x>r$。另留绝对微量覆盖下溢。径向微分与端点求和值的舍入分别按 $10^{-15}$ 和 $4\times10^{-15}$ 乘绝对项和处理。试探多项式的构造精度无需预先假定。
+\end{itemize}}
+\sect{覆盖结果}
+对 $[0,25/64]\times[0,63/8]$ 作等距分格，仅跳过左下角严格高于斜边的格子。对不能直接判定的格子四等分，触及右边或斜边时追加 $J$ 检验。所有比较均在闭格上进行。下表列出向下截短的下界。
+\begin{center}
+\begin{tabular}{c c r r c c}
+\hline
+阶数 & 网格 & 大格数 & 末级格数 & $D$ 下界 & $-J$ 外边下界\\ \hline
+17 & $16\times21$ & 312 & 23\,666 & 0.250035 & 0.0060051\\
+18 & $32\times28$ & 825 & 28\,932 & 0.250022 & 0.0060003\\ \hline
+\end{tabular}
+\end{center}
+另在区域外 $(d,u)=(3/8,31/4)$ 验得 $-0.56754<D<-0.56751$。故一般金氏模型不具备全局 $N_a<0$。本文不主张任意深度的图像延拓，也不据此判定径向失稳起点。
+
+\sect{复算与文献}
+解压验证包，在目录中执行 \texttt{sh run.sh both}。两轮共用验证程序。独立复核应重点检查第 5 页的误差比较、积分尾项和舍入预算。程序没有经过形式化验证。
+
+{\small Zhiwu Lin 与 Yucong Wang，\textnormal{Binding Energy and Radial Stability in the Einstein-Vlasov System}，arXiv:2612.26846v1，2026 年 12 月 16 日。参见第 8 章、命题 10.2、10.3 及式 (10.47) 至 (10.51)。}
+\end{document}

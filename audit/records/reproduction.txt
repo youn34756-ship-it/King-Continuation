@@ -1,0 +1,6 @@
+Exact rational moment tables checked. Tail below 3e-14.
+External point d=0.375 u=7.75 D in -0.567523605126 +/- 6.3995894e-06
+PASS cells=312 leaves=23666 D_lower=0.250035860281 minus_J_lower=0.00600513664671 max_endpoint_error=1.13670364727e-08
+External point d=0.375 u=7.75 D in -0.567523605126 +/- 5.9914321e-06
+PASS cells=825 leaves=28932 D_lower=0.250022173034 minus_J_lower=0.00600033043994 max_endpoint_error=2.90727037751e-09
+identical

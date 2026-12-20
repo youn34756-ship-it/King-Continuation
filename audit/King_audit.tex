@@ -1,0 +1,208 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb,fontspec,xcolor,geometry}
+\geometry{left=24mm,right=24mm,top=22mm,bottom=21mm}
+\setmainfont{Noto Serif CJK SC}
+\newfontfamily\hd{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.31}
+\definecolor{teal}{HTML}{006963}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{mist}{HTML}{EDF6F4}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\hd\bfseries\color{teal}\large #1}\par}
+\newcommand{\titlepagex}[2]{\noindent{\hd\small\color{teal}相对论恒星\quad /\quad 猜想 8.3 复核记录\hfill #1\quad /\quad 06}\par\vspace{6pt}{\color{teal}\hrule height .65pt}\par\vspace{9pt}{\hd\bfseries\color{ink}\fontsize{18}{23}\selectfont #2}\par\vspace{2pt}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\endgroup\par}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\bx}{\widehat b}
+\pagestyle{empty}
+\begin{document}
+\titlepagex{01}{第一束缚能峰的全参数延拓是否成立？}
+{\hd\color{teal}金氏模型的解析复核与第二套计算验证\hfill 2026 年 12 月 20 日}
+
+\panel{\textbf{核查结论。}在 Lin 与 Wang 的假设及下文列出的机器算术条件下，第二套验证给出了猜想 8.3 所需的两个严格不等式。解析延拓论证成立。未发现能推翻该结论的漏洞。现有材料支持将结果写作计算机辅助证明，仍需外部同行审查。}
+
+\sect{核查范围}
+原问题考虑固定 $A_0,N_*>0$ 的截断指数分布，从 $a\to0$ 的弱场分支出发。目标是在 $N_a<0$ 下到达第一个严格束缚能峰，并向右延拓非零区间。这里 $N_a$ 是固定中心深度 $\kappa$ 的偏导。结论不涉及任意深度的延拓，也不要求峰值非退化。
+
+\sect{复现与独立性}
+旧包的文件摘要全部匹配。重跑原有两档参数，两个日志与所附记录逐字节一致。这只检验可重复性。为审查旧程序自定的浮点误差预算，另写了一个验算程序。两套方法的差异如下。
+
+\begin{center}\small
+\begin{tabular}{lll}
+\hline
+环节 & 原验证 & 本次复核\\ \hline
+候选多项式 & 17、18 阶 & 16 阶，沿用原构造器\\
+积分 & 递推矩，展开 $h^{-4}$ & 有理求和，清除 $h^{-4}$\\
+舍入 & 最邻近舍入及误差预算 & 逐次向上、向下取界\\
+连接处 & 估计累加误差 & 直接计算相邻多项式跳量\\
+误差比较 & 对数时间的线性上解 & 在 $t$ 坐标检查上解两端\\
+星面判据 & 消去公共项的导数式 & 质量与束缚能的行列式\\ \hline
+\end{tabular}
+\end{center}
+
+新验证器只读取试探系数和步长。旧程序不能传入误差界、验证结果或已通过的参数范围。即使构造器有错误，仍须通过新的残差与入口条件检验。两个程序使用相同的物理模型、参数梯形与复解析估计思路。本次工作属于同一助手的第二实现，尚无第三方背书。
+
+\sect{原稿应修正的细节}
+原稿第 5 页把坐标切换写为从 $t=1/16$ 开始。旧代码只在步首比较阈值，实际首次切换在 $17/256$。跨越阈值的整步使用原坐标，两套坐标的比较不等式在该处都有效，覆盖连续。建议把文字改为“首个满足阈值的径向步起点”。原稿还应补上接缝、中心分支和算术假设的细节。下文提供可替代旧误差预算的证明。
+
+\newpage
+\titlepagex{02}{独立核对固定粒子数的导数与延拓}
+在粒子静质量为 $1$ 的单位制中，取 $d=1-e^{-\kappa}$，$u=ad$，$c_0=(16\pi^2\sqrt{2}A_0)^{-1/2}$。星面量 $X,Y,Z$ 的定义见下页。写 $C=Z/Y$，$\ell=\frac32\log X+\log Y$。由质量积分及固有体积的粒子数积分得到
+\[
+ M=c_0d^{3/4}u^{-1/2}e^\ell,\quad
+ N-M=dMC,\quad Q=N/M=1+dC .
+\]
+局部密度正比于 $A_0$，将 $r,m,N(r)$ 同乘 $\sqrt{A_0}$ 即变到单位振幅。固定粒子数只依赖组合 $\sqrt{A_0}N_*$。这一步本身没有消除参数大小的限制。
+
+\sect{用两个总量重新得到判据}
+取 $d\partial_d$ 和 $u\partial_u$ 分别作用于 $M,N-M$。第一行除以 $M$，第二行除以 $dM$，得
+\[
+ \begin{pmatrix}p&r\\q&s\end{pmatrix}=
+ \begin{pmatrix}
+ 3/4+d\ell_d & -1/2+u\ell_u\\
+ C(p+1)+dC_d & Cr+uC_u
+ \end{pmatrix}.
+\]
+于是
+\[
+ D=-\frac{r+ds}{Q}=-\frac{aN_a}{N},\qquad
+ J=ps-rq=\frac{u}{M^2}(M_d N_u-M_u N_d).
+\]
+原变量与新变量的雅可比行列式为 $(1-d)d$。沿 $N=N_*$，由 $\widehat b=1-M/N_*$ 得
+\[
+ \frac{\dd\widehat b}{\dd\kappa}
+ =-\frac{M_\kappa N_a-M_a N_\kappa}{N_*N_a}
+ =\frac{(1-d)J}{DQ^2}.
+\]
+这里星面移动不产生额外端点项，因截断处两种密度都为零。
+
+\sect{全参数结论}
+令 $U(d)=63/8-4d$。在 $0\le d\le25/64,\ 0\le u\le U(d)$ 上，新检验给出 $D>0.30$，在右边和斜边上有 $J<-0.01$。两轴取归一化极限。对任意 $N_*>0$，$N(d,U(d))$ 从零出发。取它首次达到 $N_*$ 的位置为末点，未达到则用右边界。末点前 $N(d,U(d))<N_*$。每个固定的正 $d$ 上，$u\downarrow0$ 时 $N\to\infty$，故有唯一根，末点也有根。此唯一性只在梯形内成立。
+
+由 $u=c_0^2d^{3/2}e^{2\ell}Q^2/N_*^2$ 得 $a\to0$。原文命题 10.2 给出初始正斜率。命题 10.3 与 $N_a<0$ 给出正参数上的解析图像。末点斜率严格为负，故斜率首次变负的下确界在内部。解析性排除零点在内部聚积，得到第一严格峰及其右侧区间。特别地 $\kappa_b<\log(64/39)$。
+
+\newpage
+\titlepagex{03}{从动量积分重建待验方程}
+令 $y=\log E_0-\mu$，$t=1-\sqrt{(1-e^{-y})/d}$，$w=1-t$，$z=dw^2$，$h=1-z$。用 $s\in[0,1]$ 表示局域单粒子能量 $\epsilon=1+zs/h$。分布为 $f=A_0(\exp[uw^2(1-s)]-1)$。由球对称体元 $4\pi\epsilon\sqrt{\epsilon^2-1}\,\dd\epsilon$ 直接得到
+\[
+ \begin{aligned}
+ B&=1-z(1-s),\quad
+ W=\sqrt{s}(1-s)\sqrt{1-z(1-s/2)}
+ \frac{\exp[uw^2(1-s)]-1}{uw^2(1-s)},\\
+ (R,P,G)&=\int_0^1 W\left(w^5 B^2,\ \frac{w^7s(2h+zs)}{3},\ w^7s B\right)\dd s .
+ \end{aligned}
+\]
+取指数商的连续延拓。此页 $R,P,G$ 是清去 $h^{-4}$ 后的积分。能量密度、压力及粒子数密度分别为 $4\pi\sqrt2 A_0 a d^{5/2} h^{-4}$ 乘 $(R,dP,R-dG)$。令
+\[
+ r=c_0d^{-3/4}a^{-1/2}\sqrt{tX},\quad
+ v=m/(rd)=tXY,\quad N(r)-m=rd^2tXZ .
+\]
+由 $m'=4\pi r^2\rho$，$N'=4\pi r^2 n/H$，$-y'=(m+4\pi r^3p_{\rm phys})/(r^2H^2)$，令
+\[
+ H=\sqrt{1-2dv},\quad I_*=\frac{2v}{H(1+H)},\quad g=2wH^2,\quad
+ E=Xh(h^4Y+dP),\quad S=R-dG.
+\]
+真实解满足以下残差全为零。对候选解，点表示 $t\partial_t$，$I$ 为独立试探多项式。
+\[
+ \begin{aligned}
+ e_X&=h(h^4Y+dP)(\dot X+X)-2g h^4,\\
+ e_Y&=E\dot Y-g(R-3h^4Y),\\
+ e_Z&=E\dot Z-g(SI-G-3h^4Z),\\
+ e_I&=H^2 I(2+dI)-2v=(I-I_*)[H^2(1+dI)+H].
+ \end{aligned}
+\]
+程序验证方括号远离零。故第三个残差换回 $I_*$ 时，只需额外计入 $|gS e_I|/|H^2(1+dI)+H|$。$I$ 没有独立的时间演化方程。
+
+\sect{有理积分与尾项}
+将平方根和指数商展开为 $z^i(uw^2)^j$ 的级数。直接将 $(1-s/2)^i$ 展开，以半整数贝塔积分的阶乘公式逐项求和。系数由有理数生成，脚本检查转换误差。保留 $i\le52,j\le50$。平方根级数的绝对系数和至多为 $2$，其余多项式的绝对系数和至多为 $4$。故在 $|d|\le13/32, |u|\le33/4$ 上，两项尾和由脚本用有理数界至 $10^{-16}$ 以下，再乘对应的 $w^5$ 或 $w^7$。
+\newpage
+\titlepagex{04}{验证器如何把局部残差变成整体界}
+\sect{试探多项式和算术}
+每个参数大格边长为 $\Delta d=5/256,\ \Delta u=21/64$。以中点为中心，复圆盘半径为各边长的 $9/16$。取两归一化复参数模长至多为一，步内径向变量 $\sigma=(t-t_0)/\delta$ 属于 $[0,1]$。每个试探量含总阶不超过 16 的 969 个实系数。验证器逐项检查输入，按整数单位 $2^{-16}$ 累加步长，必须恰好到达星面。
+
+每个多项式保存浮点系数及统一绝对误差。系数运算分别取上下界，保留上端点并把区间宽度加入总误差。设 $a_i,b_j$ 是相应总次数的系数绝对值和，$e_a,e_b$ 为输入余量。乘积除了系数舍入，还要计入
+\[
+ \sum_{i+j>16} a_i b_j+
+ e_a\left(\sum_j b_j+e_b\right)+
+ e_b\left(\sum_i a_i+e_a\right).
+\]
+对物质积分，参数平移时直接求和控制遗漏项。剩余的 $(1-t)^l$ 按径向变量展开，用首个遗漏阶导数在左端的上界控制余项。径向微分只用于无余量的试探多项式。
+
+复圆盘使用实中心。对中心 $x>r$、半径 $r$ 的圆盘，倒数和主支平方根的半径可分别取 $r/[x(x-r)]$ 和 $r/(\sqrt x+\sqrt{x-r})$，再加入中心舍入。所有上下界由有方向的基本运算得到。验证程序还检查非正规数未被置零。
+
+\sect{星心与解析性}
+在 $\tau=\log t$ 中，取 $A=\log X,\ L=\log Y,\ C=Z/Y$。中心值为
+\[
+ Y_0=\frac{R_0}{3h_0^4},\quad Z_0=-\frac{G_0}{3h_0^4},
+ \qquad X_0=\frac{12h_0^4}{h_0(R_0+3dP_0)} .
+\]
+验证器直接检查这些初值与试探解的差。对数差由 $|\log(1+z)|\le |z|/(1-|z|)$ 控制。中心雅可比矩阵 $B_0$ 为上三角，对角元为 $-1,-3/2,-3/2$。对偏差 $b$ 的方程，减去线性部后余项 $f$ 为 $O(e^\tau+|b|^2)$，对 $b$ 的导数为 $O(e^\tau+|b|)$。由于 $\exp(B_0 s)$ 在正半轴可积，
+\[
+ b(\tau)=\int_{-\infty}^{\tau}\exp[B_0(\tau-s)]f(s,b(s))\,\dd s
+\]
+在足够靠左的半轴小球内为压缩映射。各次迭代对参数全纯，收敛在小格复邻域内局部一致。这样取得与物理中心相连的唯一正则解。随后利用下一页的先验半径和后验误差界延拓到 $t=1$。
+
+\newpage
+\titlepagex{05}{误差比较、坐标切换与柯西估计}
+令 $F=gh^4/E,\ K=R/(h^4Y),\ p_0=dP/(h^4Y+dP),\ q_0=1-p_0$，并记
+\[
+ \eta=H^{-2},\quad U=\frac{SI_*-G}{h^4Y}-KC,\quad
+ V=\frac{Sv}{h^4YH^3}.
+\]
+对 $(A,L,C)$ 的向量场是 $(2F-1,(K-3)F,FU)$。在固定 $t$ 下，其雅可比矩阵等于
+\[
+ F\begin{pmatrix}
+ -2\eta&2(p_0-\eta)&0\\
+ (3-K)\eta&(K-3)(p_0-\eta)-K&0\\
+ V-\eta U& V-(\eta+q_0)U&-K
+ \end{pmatrix}.
+\]
+在首个满足 $t_0\ge1/8$ 的步首，改用 $(A,A+L,C)$。以 $T$ 表示这次线性变换，雅可比矩阵相应变为 $T B T^{-1}$。入口第二个误差界改为原前两项之和。
+
+每步分 16 段。假定误差分量均小于 $2^{-14}$，则 $X$ 的相对扰动小于 $1.00390625\times2^{-14}$，$Y,v$ 的相对扰动小于 $1.00390625\times2^{-13}$，由指数级数即可证明。由此包住试探值和真实值之间的线段，逐段检查分母与平方根分支。用对角元实部上界、非对角元模上界构成矩阵 $B$。误差模向量 $e$ 满足
+\[
+ tD^+e\le Be+r,\quad
+ r=\left(\frac{|e_X|}{|E|},\frac{|e_Y|}{|EY|},
+ \frac{|e_Z|+|gS e_I|/|H^2(1+dI)+H|+|C e_Y|}{|EY|}\right)^{\!T}.
+\]
+切换后第二项另加第一项。这里 $D^+$ 是上右导数，在分量为零时可直接取模估计。
+
+\sect{上解检查}
+首段以中心误差界 $x$ 为起点，找 $s>0$ 使 $B(x+s)+r<0$，故常向量 $x+s$ 控制首段。在后续段 $[a,a+\delta]$，检查 $v=x+\lambda s$，$\lambda=(t-a)/\delta$ 满足 $t s/\delta\ge Bv+r$。两端验证即覆盖整段，因为两侧对 $\lambda$ 仿射。逐段检查上解严格小于预设半径，故连续延拓不会先碰到误差半径。接缝处直接用前一步终点与新一步起点之差，按对数差和商差更新入口界。
+
+\sect{星面导数}
+真实参数格满足 $|p_i|\le8/9$。在复圆盘上控制误差后，柯西估计允许将偏导误差取为函数误差的 $10$ 倍除以对应圆盘半径。星面 $\ell=A/2+(A+L)$，因此其误差取第一项的一半加第二项。由此检验第 2 页的 $D$ 和 $J$，覆盖两条轴的归一化极限。
+
+\newpage
+\titlepagex{06}{复算结果与可信范围}
+\sect{闭格覆盖}
+大格编号为 $24i+j$，只跳过 $20i+84j>2016$ 的格子。该整数条件等价于左下角严格高于斜边。对每个保留格检验 $D$，对触及右边或斜边的格子追加 $-J$。不能直接验过时沿两坐标交替二分。深度超过限制仍未通过会导致整个检查失败。实格端点与线性边界判断均为可精确表示的二进制有理数。
+
+\begin{center}
+\begin{tabular}{lr}
+\hline
+检验量 & 结果\\ \hline
+覆盖的大格数及径向步数 & 444 格，28\,416 步\\
+末级格数及其中的外边格数 & 31\,095 格，5\,195 个外边格\\
+$D$ 的保守下界 & 0.300007\\
+外边 $-J$ 的保守下界 & 0.010001\\
+$Q$ 的保守下界 & 0.999128\\
+比较坐标的最大误差界 & $3.021\times10^{-9}$ 以内\\ \hline
+\end{tabular}
+\end{center}
+
+循环通过的判据是 $D>0.30,\ -J>0.01$。表中的数值是格子包围结果，不能据此把它们解释为函数真实极值。两种处理器舍入实现均通过。另在 $(d,u)=(3/8,31/4)$ 确认 $-0.567526<D<-0.567521$。此处位于梯形外，说明全局 $N_a<0$ 失效，与本定理相容。
+
+\sect{非证明性的附加检查}
+使用原始动量变量做 48 点求积，以 $\log r$ 积分 $m,N,y$，用复步长计算导数。23 个位置上，$M,N$ 的相对差均小于 $3\times10^{-10}$，$D,J$ 的绝对差分别小于 $1.2\times10^{-8},1.3\times10^{-9}$。这一抽查不参与严格符号检验。抽查脚本初版多乘了 $d$，已据第 2 页的行列式公式更正，原稿公式正确。
+
+故意改坏中心、接缝、径向导数项、内部辅助量、缺失末步、非数输入，六项均被拒绝。靠近星面的辅助量加 $0.01$ 后仍能通过，误差界由约 $3.02\times10^{-9}$ 增至 $8.45\times10^{-9}$。该项受物质密度趋零抑制。验算目标是控制方程误差，允许不同的合格近似解。
+
+\sect{文献与限制}
+{\small Zhiwu Lin 与 Yucong Wang，Binding Energy and Radial Stability in the Einstein-Vlasov System，arXiv:2612.26846v1，猜想 8.3、命题 10.2 和 10.3、推论 12.6。本报告的计算引理依赖所附程序与指定的算术环境，未做形式化证明。推论 12.6 的动力学论证未在此重新验证。}
+\end{document}

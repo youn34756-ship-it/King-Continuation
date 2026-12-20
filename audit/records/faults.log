@@ -1,0 +1,8 @@
+baseline 0 475 64 2871 198 0.3000223177696 0.01458247684906 1.031512986088 3.02056252968e-09 3.02056252968e-09
+center 1 FAILED cell=475 code=113 radial=0 e=0.0112 5.05e-14 4.01e-14
+seam 1 FAILED cell=475 code=113 radial=32 e=0.00357 0.00357 9.27e-13
+derivative 1 FAILED cell=475 code=116 radial=18 e=2.15e-13 2.4e-13 2.62e-13
+auxiliary 1 FAILED cell=475 code=116 radial=20 e=2.39e-13 2.97e-13 2.84e-13
+missing-final-step 1 FAILED cell=475 code=141 radial=63 e=3.02e-09 1.82e-09 1.22e-10
+NaN 1 FAILED cell=475 code=143 radial=0 e=0 0 0
+outer-auxiliary-small 0 475 64 2871 198 0.3000212547146 0.01457949741087 1.031512982996 8.450584804237e-09 8.450584804237e-09
